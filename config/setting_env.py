@@ -13,6 +13,16 @@ class Settings(BaseSettings):
     langsmith_project: str = "TripMate-AI"
     default_origin_iata: str = "VN"
     aviationstack_api_key: str
+    llm_gateway_api_key: str
+    llm_gateway_base_url: str = "http://localhost:4000/v1"
+    llm_gateway_model: str = "travel-smart"
+    llm_temperature: float = 0.2
+    llm_timeout_seconds: int = 90
+    llm_max_retries: int = 0
+    keycloak_url: str = "http://localhost:8181"
+    realm_name: str = "TripMate-AI"
+    keycloak_client_id: str = "tripmate-web"
+    keycloak_audience: str = "tripmate-api"
     
     model_config = SettingsConfigDict(
         env_file=".env",
